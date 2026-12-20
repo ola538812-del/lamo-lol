@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لَمّو - طلبات كتير.. مشوار واحد</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.jpg" alt="لَمّو" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-name">لَمّو</span>
+        <span class="brand-tagline">طلبات كتير.. مشوار واحد</span>
+        <span class="brand-subline">طلبات كتير.. ضغطة واحدة</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" id="open-cart-btn" class="cart-icon-btn" aria-label="فتح السلة">
+        <span class="cart-emoji">🛒</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-banner">
+  <div class="hero-content">
+    
+  </div>
+ 
+</div>
+    <section class="card">
+      <div class="section-head">
+        <h2>الأعلى تقييماً وجاهز الآن</h2>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="ابحث عن صنف، مطعم، صيدلية، أو سوبر ماركت..."
+        />
+      </div>
+      <div class="catalog-controls" id="catalog-controls">
+  <div class="sort-box">
+    <label for="category-select">القسم:</label>
+    <select id="category-select">
+      <option value="الكل">الكل</option>
+      <option value="أكل">أكل</option>
+      <option value="صيدلية">صيدلية</option>
+      <option value="سوبر ماركت">سوبر ماركت</option>
+    </select>
+  </div>
+  <div class="sort-box">
+    <label for="sort-select">ترتيب حسب:</label>
+    <select id="sort-select">
+      <option value="featured">الأعلى تقييماً</option>
+      <option value="price-asc">السعر: من الأقل للأعلى</option>
+      <option value="price-desc">السعر: من الأعلى للأقل</option>
+      <option value="name-asc">الاسم: أ - ي</option>
+    </select>
+  </div>
+</div>
+
+    <div id="items-list" class="grid" style="min-height: 650px; padding: 20px; box-sizing: border-box;"></div>
+  </section>
+  </main>
+<!-- خلفية نافذة السلة المنبثقة -->
+  <div id="cart-overlay" class="cart-overlay hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="سلة المشتريات">
+    <div class="drawer-header">
+      <h2>سلتك الموحدة</h2>
+      <button type="button" id="close-cart-btn" class="close-btn" aria-label="إغلاق السلة">×</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="field">
+        <label for="zone">المنطقة / النطاق:</label>
+        <select id="zone">
+          <option value="1" data-fee="15" data-road="10">داخل القرية / الحي — توصيل 15 ج (~10 د طريق)</option>
+          <option value="2" data-fee="25" data-road="20">قرية مجاورة — توصيل 25 ج (~20 د طريق)</option>
+          <option value="3" data-fee="35" data-road="30">المركز / أبعد — توصيل 35 ج (~30 د طريق)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="landmark">أقرب علامة مميزة للعنوان:</label>
+        <input id="landmark" type="text" placeholder="مثال: أمام مسجد النور، بجوار المدرسة الإعدادية" />
+      </div>
+      <div class="summary" id="summary"></div>
+      <button id="place-order-btn" class="btn-primary">تأكيد الطلب الآن</button>
+    </div>
+  </aside>
+
+  <!-- كارت متابعة الطلب صغير ومنسق -->
+  <div id="tracker-section" style="max-width: 260px; margin: 12px auto 16px auto; padding: 8px 12px; border-radius: 10px; font-size: 12.5px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22); text-align: right;">
+    <div style="font-weight: 700; font-size: 13px; margin-bottom: 2px;">متابعة الطلب</div>
+    <p id="tracker-status" style="margin: 0 0 2px 0; font-size: 12px;">لا يوجد طلب نشط حالياً</p>
+    <p id="tracker-eta" style="margin: 0; font-size: 11.5px; opacity: 0.85;"></p>
+  </div>
+  
+<button type="button" id="ai-chat-toggle" class="ai-fab" aria-label="فتح مساعد لَمّو">
+  💬
+</button>
+
+<!-- نافذة شات مساعد لَمّو -->
+<section id="ai-chat-window" class="ai-chat-window hidden" aria-label="مساعد لَمّو">
+  <div class="ai-chat-header">
+    <div>
+      <strong>مساعد لَمّو الذكي</strong>
+      <div class="ai-status">متاح للرد فوراً</div>
+    </div>
+    <button type="button" id="ai-chat-close" class="ai-close-btn" aria-label="إغلاق الشات">✕</button>
+  </div>
+
+  <div id="ai-chat-messages" class="ai-chat-messages"></div>
+
+  <div class="ai-quick-replies" id="ai-quick-replies">
+    <button type="button" class="ai-chip" data-msg="عايز أطلب أكل / صيدلية / سوبر ماركت">🛒 عايز أطلب</button>
+    <button type="button" class="ai-chip" data-msg="عندي مشكلة في الويب سايت أو الطلب">⚠️ مشكلة في الموقع/الطلب</button>
+    <button type="button" class="ai-chip" data-msg="كام سعر التوصيل والوقت المتوقع؟">🚚 التوصيل والأسعار</button>
+    <button type="button" class="ai-chip" data-msg="عايز أوصل رسالتي للإدارة أو المندوب">📩 إرسال للإدارة/المندوب</button>
+  </div>
+
+  <form id="ai-chat-form" class="ai-chat-form">
+    <input
+      type="text"
+      id="ai-chat-input"
+      placeholder="اكتبي سؤالك أو مشكلتك هنا..."
+      autocomplete="off"
+    />
+    <button type="submit" class="ai-send-btn">إرسال</button>
+  </form>
+</section>
+  <script src="app.js"></script>
+  <!-- مركز إشعارات الإدارة والمندوب -->
+<button type="button" id="staff-alerts-toggle" class="staff-alerts-fab" aria-label="إشعارات الإدارة والمندوب">
+  🔔 <span id="staff-alerts-count" class="staff-alerts-badge">0</span>
+</button>
+
+<section id="staff-alerts-panel" class="staff-alerts-panel hidden" aria-label="تنبيهات الإدارة والمندوب">
+  <div class="staff-alerts-header">
+    <div>
+      <strong>إشعارات الإدارة والمندوب</strong>
+      <div class="staff-alerts-sub">طلبات جديدة وتنبيهات مساعد لَمّو</div>
+    </div>
+    <div class="staff-alerts-actions">
+      <button type="button" id="clear-staff-alerts" class="mini-btn">مسح الكل</button>
+      <button type="button" id="close-staff-alerts" class="mini-btn">✕</button>
+    </div>
+  </div>
+  <div id="staff-alerts-list" class="staff-alerts-list">
+    <div class="staff-alert-empty">لا توجد إشعارات جديدة حتى الآن.</div>
+  </div>
+</section>
+</body>
+</html>
